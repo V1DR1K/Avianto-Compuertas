@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avianto Compuertas | Compuertas plásticas reforzadas</title>
+<meta name="description" content="Conocé las compuertas Avianto 1500, 1800 y 2340. Giralas en 3D, probá colores sobre distintos camiones y consultá por WhatsApp.">
+<link rel="icon" href="brand.svg">
+<link rel="preload" href="lib/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="showroom.css"><link rel="stylesheet" href="experience.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3.9 17.2a9.6 9.6 0 1 1 3.4 3.1L2 22z" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M8.2 6.8q.8-.2 1.1.4l1 2.3c.2.6-.9 1.4-1.1 1.8q1.25 2.5 3.9 3.4c.5-.2 1.1-1.6 1.6-1.5l2.6 1.2c.5.3.2 1.4-.1 1.9-.6.9-1.9 1.5-3.7 1-3.4-1-7.1-4.8-7.1-7.6 0-1.3.9-2.7 1.8-2.9"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header><a href="#producto" aria-label="Avianto, inicio"><img class="logo" src="brand.svg" alt="Avianto Compuertas S.R.L."></a>
+<nav><a href="#producto" class="current">Producto</a><a href="#simulador">Simulador</a><a href="#drawing">Plano técnico</a><a href="#galeria">Galería</a></nav>
+<a class="cta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+<button id="menu" aria-expanded="false" aria-label="Menú"><i></i><i></i></button></header>
+<main>
+<section id="producto">
+<h1>COMPUERTA</h1>
+<div class="stage">
+<div class="shadow"></div>
+<img id="poster" alt="Compuerta roja Avianto 2340" src="mini/89.webp">
+<canvas id="model" aria-label="Compuerta 3D. Usá las flechas para girar, espacio para iniciar o pausar." tabindex="0"></canvas>
+<button class="pin" aria-label="Ver portacandado"><span>Portacandado</span></button>
+<button class="pin" aria-label="Ver herraje superior"><span>Herraje superior</span></button>
+<button class="pin" aria-label="Ver bisagra"><span>Bisagra</span></button>
+<aside id="focusPart" role="dialog" aria-labelledby="partName" hidden>
+<button id="partClose" aria-label="Cerrar detalle">×</button>
+<button id="partPhoto" aria-label="Ampliar foto"><img alt=""><svg><use href="#expand"/></svg></button>
+<h3 id="partName"></h3><p id="partText"></p>
+</aside>
+<div class="gesture"><svg viewBox="0 0 54 27" aria-hidden="true"><path d="M37 6C58 9 56 21 27 21S-5 9 17 6M12 2l6 4-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><text x="27" y="14" text-anchor="middle" font-size="12" font-weight="700">360°</text></svg><span>Arrastrá para girar</span></div>
+<div class="tools"><button class="circle" id="recenter" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="play" class="circle" title="Giro automático" aria-label="Giro automático" aria-pressed="false">▶</button><button class="circle" id="full" aria-label="Ampliar visor" title="Ampliar visor"><svg><use href="#expand"/></svg></button></div>
+</div>
+<div class="dock">
+<div class="pick"><div class="label">Modelo</div><div class="models"></div></div>
+<div class="colorShelf"><div class="colorTitle" aria-live="polite"><span class="tone"></span></div>
+<div class="picker"><button class="circle" id="prevColor" aria-label="Color anterior">‹</button><div id="miniatures" aria-label="Colores de compuerta"></div><button class="circle" id="nextColor" aria-label="Color siguiente">›</button></div></div>
+<div class="slogan"><h2>Innovación <b>+</b> calidad <b>+</b> ahorro</h2><a href="#simulador">Probala en un camión</a></div>
+</div></section>
+<section id="simulador" class="block">
+<p class="eyebrow">Simulador</p><h2>Probala en un camión<span>.</span></h2>
+<div class="config">
+<div>
+<div class="modes" role="group" aria-label="Vista del simulador">
+<button aria-pressed="true" id="mode3d">Camión 3D</button><button id="modePhoto" aria-pressed="false">Fotos</button></div>
+<div id="threeMode">
+<div class="bay">
+<canvas id="floor" aria-hidden="true"></canvas>
+<canvas id="fleet" aria-label="Camión en 3D. Arrastrá o usá las flechas para girar. Espacio para pausar o activar el giro." tabindex="0"></canvas>
+<div class="viewTools">
+<button class="circle" id="auto" aria-label="Giro automático del camión" aria-pressed="false" title="Giro automático">▶</button>
+<button class="circle" id="less" aria-label="Alejar">−</button>
+<button class="circle" id="plus" aria-label="Acercar">+</button>
+<button class="circle" id="homeView" title="Restablecer vista" aria-label="Restablecer vista del camión">↺</button>
+</div>
+<span class="dragTip">360° &nbsp; Arrastrá para girar</span>
+</div>
+<div class="fleetActions"><div><button data-view="-.9">Frente</button><button data-view="0">Perfil</button><button data-view="1.571">Atrás</button></div><button id="unfold" aria-pressed="false">Abrir compuertas</button></div>
+</div>
+<div id="photoMode" hidden>
+<div class="truck"><img id="truck" src="img/2.webp" loading="lazy" alt="Camión al atardecer"><canvas id="overlay"></canvas><button id="compare">Ver original</button></div>
+<div class="rail" aria-label="Vistas de camiones"></div>
+<div class="caption" id="truckName"></div></div>
+</div>
+<div class="options">
+<div id="fleetSettings">
+<label class="label" for="vehicle">Camión</label>
+<select id="vehicle"></select>
+<div class="label">Cabina <span id="cabName"></span></div><div id="cabColors"></div>
+</div>
+<div><div class="label">Modelo de compuerta</div><div class="models"></div></div>
+<div><div class="label">Compuerta <span class="tone"></span></div><div class="colors"></div></div>
+<div><div class="label">Ubicación</div><div id="zones"></div></div>
+<p>Las proporciones del camión y las compuertas son orientativas. Confirmá las medidas y el montaje de tu carrocería antes de pedirla.</p>
+<a class="cta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por este modelo</a>
+</div></div></section>
+<section id="drawing" aria-label="Plano técnico animado">
+<div class="draftSide">
+<div class="eyebrow">Modelo 3D</div>
+<canvas id="metal" tabindex="0" role="button" aria-label="Activar o pausar giro de la vista 3D"></canvas>
+<h2>Plano técnico <span id="drawingId"></span></h2>
+<div id="steps"></div>
+<p id="stepText"></p>
+<button id="drawPlay"></button>
+</div>
+<div class="draftMain"><div id="sheet" class="draft"></div>
+<div class="draftCaption"><p>Medidas aproximadas en mm. Confirmá las cotas antes del montaje.</p><button id="drawExpand" class="circle" aria-label="Ampliar plano"><svg><use href="#expand"/></svg></button></div>
+<div class="models"></div></div>
+</section>
+<section id="detalles" class="block">
+<div class="parts"><div><p class="eyebrow">El producto</p><h2>De cerca<span>.</span></h2><p class="intro">En Avianto fabricamos compuertas plásticas reforzadas para carrocerías y semirremolques. El panel pesa menos que el hierro, no se oxida y no necesita pintura.</p>
+<div id="features"></div></div>
+<figure><img loading="lazy" id="detail" src="img/144.webp" alt="Portacandado de la compuerta roja"><button class="circle" aria-label="Ampliar detalle"><svg><use href="#expand"/></svg></button></figure></div>
+</section>
+<section id="galeria" class="block">
+<p class="eyebrow">Galería</p><h2>En el taller y en la ruta<span>.</span></h2>
+<div id="categories"></div><div id="photos"></div>
+<button id="more">Ver más</button></section>
+</main>
+<footer><div><p class="eyebrow">Avianto Compuertas S.R.L.</p><h2>¿Cuál va en tu camión?</h2><p>Mandanos una foto y las medidas de tu carrocería.</p></div>
+<a class="cta" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></footer>
+<dialog id="sheetDialog"><button class="circle close" aria-label="Cerrar plano">×</button><div class="draft copy"></div><p>Esquema orientativo · Medidas estimadas en mm · Sin escala</p></dialog>
+<dialog id="lightbox"><button aria-label="Cerrar" class="circle close">×</button><button class="prev circle" aria-label="Anterior">‹</button><div id="media"></div><button class="next circle" aria-label="Siguiente">›</button><p></p></dialog>
+</body></html>
